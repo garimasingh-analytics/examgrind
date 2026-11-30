@@ -115,9 +115,18 @@ const editorialMigrationFiles = [
   "migration_133_current_affairs_2026_11_10_daily_desk.sql",
   "migration_134_current_affairs_2026_11_11_daily_desk.sql",
   "migration_135_current_affairs_2026_11_12_daily_desk.sql",
+  "migration_136_current_affairs_2026_11_30_recovery_desk.sql",
 ];
 
 export function currentAffairsRunAudit(runDate: string) {
+  if (runDate === "2026-11-30") {
+    return {
+      candidateCount: 103,
+      publishedCount: 10,
+      notes: "Recovery desk for substantive official releases identified in the 20-21 November window after the previous 12 November run. Reviewed PIB's official all-release index across the Ministry, PMO, regulator and institution categories, then opened the original competent release for each selected brief. Published the indigenous H5N1 vaccine, October Core Industries release, MeitY's revised Make-in-India procurement order, new cheetah cubs and population milestone, delivery of DSC A21, the Swachh Shauchalay campaign, an INSA appointment to the UN STI group, magnetisation research, the HPV-dose milestone, and NCG VISHWAS. Excluded speeches, convocation and ceremonial material, future-event notices, local functions, enforcement/seizure reports, festival coverage, routine workshops, event participation, and unfinalised negotiations. This audit records the verified recovery subset; remaining late-window discovery must continue on the next run. Yojana and Kurukshetra were not used as daily feeds.",
+    };
+  }
+
   if (runDate === "2026-11-12") {
     return {
       candidateCount: 52,
