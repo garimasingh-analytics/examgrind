@@ -116,9 +116,18 @@ const editorialMigrationFiles = [
   "migration_134_current_affairs_2026_11_11_daily_desk.sql",
   "migration_135_current_affairs_2026_11_12_daily_desk.sql",
   "migration_136_current_affairs_2026_11_30_recovery_desk.sql",
+  "migration_137_current_affairs_2026_12_02_daily_desk.sql",
 ];
 
 export function currentAffairsRunAudit(runDate: string) {
+  if (runDate === "2026-12-02") {
+    return {
+      candidateCount: 46,
+      publishedCount: 9,
+      notes: "Checked all 19 active source-registry desks: PIB and ministry releases; RBI; SEBI; CCI; IFSCA; NITI Aayog; NDMA; MoSPI; Supreme Court; Lok Sabha; Rajya Sabha; ECI; MyGov; myScheme; the State/UT directory; and Yojana/Kurukshetra as monthly context only. Reviewed 1 December releases and recoverable late 30 November Census material; public current-affairs listings were used only to surface candidates, and every selected item was verified at its original official release. Published TRAI's access-and-broadband QoS amendment, TRAI's July-September performance report, e-Anudaan 2.0, the Critical Tech Atlas 2026, India HIV Mid-Term Estimates 2026, the Cabinet-delegated MTNL asset-monetisation approval, Census 2027 population enumeration in Goa, Lok Sabha passage of the three representation/delimitation Bills, and the MRSAM MRO resilience centre. Excluded greetings, speeches and debate-only releases, foundation-day and observance material, consultations not yet finalised, routine quizzes and campaign participation reports, local visits, prospective events, routine RBI liquidity operations, individual enforcement or recovery cases, recruitment, tenders, duplicates and releases without a durable policy, regulatory, institutional, statistical, scientific, defence or exam-relevant development. Yojana and Kurukshetra were checked only for newly available monthly context and were not used as daily news feeds.",
+    };
+  }
+
   if (runDate === "2026-11-30") {
     return {
       candidateCount: 103,
