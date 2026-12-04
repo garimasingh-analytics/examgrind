@@ -117,9 +117,18 @@ const editorialMigrationFiles = [
   "migration_135_current_affairs_2026_11_12_daily_desk.sql",
   "migration_136_current_affairs_2026_11_30_recovery_desk.sql",
   "migration_137_current_affairs_2026_12_02_daily_desk.sql",
+  "migration_138_current_affairs_2026_12_04_daily_desk.sql",
 ];
 
 export function currentAffairsRunAudit(runDate: string) {
+  if (runDate === "2026-12-04") {
+    return {
+      candidateCount: 49,
+      publishedCount: 10,
+      notes: "Checked all 19 active source-registry desks: PIB and ministry releases; RBI; SEBI; CCI; IFSCA; NITI Aayog; NDMA; MoSPI; Supreme Court; Lok Sabha; Rajya Sabha; ECI; MyGov; myScheme; the State/UT directory; and Yojana/Kurukshetra as monthly context only. Reviewed new and late 2-3 December releases, using public current-affairs listings only to surface leads and verifying every selected item against its original official release. Published BIRAC's first RDI Fund cohort, the Self-Propelled Mine Buriers contract, the fifth India-Tanzania JDCC, CATCH 2.0, TRAI's October subscription data, the Culture Ministry-Spotify MoU, Samajik Sahayak on SAMAVESH, Digital Life Certificate Campaign 5, the reconstituted Medical and Wellness Tourism Promotion Board and the monthly Nasha Mukti Sankalp Diwas. Excluded speeches, greetings, awards, personal stories, workshops, consultations without a final action, appointments, individual enforcement or seizure cases, future-only visits and events, duplicate parliamentary coverage, routine campaign reporting and low-syllabus-value releases. Yojana and Kurukshetra were checked only for newly available monthly context and were not used as daily news feeds.",
+    };
+  }
+
   if (runDate === "2026-12-02") {
     return {
       candidateCount: 46,
