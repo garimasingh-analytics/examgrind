@@ -118,9 +118,18 @@ const editorialMigrationFiles = [
   "migration_136_current_affairs_2026_11_30_recovery_desk.sql",
   "migration_137_current_affairs_2026_12_02_daily_desk.sql",
   "migration_138_current_affairs_2026_12_04_daily_desk.sql",
+  "migration_139_current_affairs_2026_12_05_daily_desk.sql",
 ];
 
 export function currentAffairsRunAudit(runDate: string) {
+  if (runDate === "2026-12-05") {
+    return {
+      candidateCount: 54,
+      publishedCount: 10,
+      notes: "Checked all 19 active source-registry desks: PIB and ministry releases; RBI; SEBI; CCI; IFSCA; NITI Aayog; NDMA; MoSPI; Supreme Court; Lok Sabha; Rajya Sabha; ECI; MyGov; myScheme; the State/UT directory; and Yojana/Kurukshetra as monthly context only. Reviewed 4 December releases and recoverable late material since the previous run, using public current-affairs listings only to surface candidates and verifying every selected brief at its linked official primary release. Published BARC's seven mutation-bred crop varieties, India Post Global Express, India's henna ICH inscription, NBA's AYUSH-sector ABS disbursement, PAI 3.0, the Skill Instructor Registry, Senior Citizens Welfare Portal integration with SAMAVESH, four climate-resilient wheat varieties, IIT Roorkee's six-component seismic measurements and Exam Prep Karo. Excluded speeches, greetings, awards, workshops, recruitment and admission notices, one-off enforcement and combination orders, individual case updates, future-only events, duplicated programme reporting, public-relations material, consultations without a final action and weakly exam-relevant releases. Yojana and Kurukshetra were checked only for newly available monthly context and were not used as daily news feeds.",
+    };
+  }
+
   if (runDate === "2026-12-04") {
     return {
       candidateCount: 49,
