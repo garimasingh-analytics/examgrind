@@ -119,9 +119,18 @@ const editorialMigrationFiles = [
   "migration_137_current_affairs_2026_12_02_daily_desk.sql",
   "migration_138_current_affairs_2026_12_04_daily_desk.sql",
   "migration_139_current_affairs_2026_12_05_daily_desk.sql",
+  "migration_140_current_affairs_2026_12_14_recovery_desk.sql",
 ];
 
 export function currentAffairsRunAudit(runDate: string) {
+  if (runDate === "2026-12-14") {
+    return {
+      candidateCount: 31,
+      publishedCount: 10,
+      notes: "Recovery desk after the 5 December run. The protected run checks all 19 active registry endpoints: PIB and ministry releases; RBI; SEBI; CCI; IFSCA; NITI Aayog; NDMA; MoSPI; Supreme Court; Lok Sabha; Rajya Sabha; ECI; MyGov; myScheme; State/UT authorities; and Yojana/Kurukshetra as monthly context only. Editorial discovery reviewed official releases from 6-13 December, with a 14 December late-release check, and published only developments verified at their competent primary release: India’s BBNJ ratification, the Heritage PPP policy, the India-US Energy Security Partnership, the National Core Repository Programme, RBI’s Q-SAFE report, RBI’s RAAI guidance, RBI’s rural co-operative-bank concentration norms, the Constitution (107th Amendment) Act, conclusion of India-Canada CEPA negotiations, and the National Military Drone Technology Hub. Excluded speeches, greetings, ceremonial inaugurations without a durable policy outcome, prospective events, routine auctions and market operations, individual enforcement or licensing cases, administrative notices, duplicate poverty-celebration releases, draft consultations, and weakly exam-relevant material. Q-SAFE is clearly labelled as a report opened for feedback, and the CEPA as negotiated rather than signed or in force. Yojana and Kurukshetra were not used as daily news feeds; no unauthorised images were used.",
+    };
+  }
+
   if (runDate === "2026-12-05") {
     return {
       candidateCount: 54,
