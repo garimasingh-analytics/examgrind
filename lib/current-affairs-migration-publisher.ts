@@ -120,9 +120,18 @@ const editorialMigrationFiles = [
   "migration_138_current_affairs_2026_12_04_daily_desk.sql",
   "migration_139_current_affairs_2026_12_05_daily_desk.sql",
   "migration_140_current_affairs_2026_12_14_recovery_desk.sql",
+  "migration_141_current_affairs_2026_12_15_daily_desk.sql",
 ];
 
 export function currentAffairsRunAudit(runDate: string) {
+  if (runDate === "2026-12-15") {
+    return {
+      candidateCount: 42,
+      publishedCount: 10,
+      notes: "Reviewed fresh 14 December and recoverable 11-13 December material following the prior recovery desk, using the PIB all-release index plus RBI, SEBI, CCI, IFSCA, NITI Aayog, NDMA, MoSPI, Supreme Court, Parliament, ECI, MyGov, myScheme and State/UT discovery checks. Every published item was verified at its competent primary official release. Published November WPI (with Output PPI and trial Input PPI), November CPI, e-DRT 2.0, TRAI’s first Digital Connectivity Rating certificates, messaging-app SIM-binding implementation, the NABARD-AIIB climate-mitigation facility, EU-member-state support for specified Alang facilities, Dholavira’s UN Tourism recognition, the seventh National Water Awards and the National Energy Conservation Awards. Excluded speeches, invitations, greetings, recruitment, local visits, routine market and liquidity operations, individual enforcement/seizure actions, one-off health cases, quizzes, prospective events, duplicate India-Canada CEPA material, draft-only consultation items, standard award ceremony coverage without a durable institutional hook, and weakly exam-relevant releases. The Alang item is accurately framed as member-state backing for inclusion, not blanket or completed EU approval; the SIM-binding item as a provider direction effective 1 January 2027. Yojana and Kurukshetra were checked only as monthly context and were not used as daily feeds; no unauthorised images were used.",
+    };
+  }
+
   if (runDate === "2026-12-14") {
     return {
       candidateCount: 31,
